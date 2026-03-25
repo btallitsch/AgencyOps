@@ -1,0 +1,202 @@
+.wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+/* Header */
+.th {
+  padding: 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.thBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 16px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  width: 100%;
+  transition: color 0.15s;
+}
+.thBtn:hover { color: var(--text-secondary); }
+
+.thLabel {
+  display: flex;
+  padding: 11px 16px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.sortIconActive   { color: var(--accent); }
+.sortIconInactive { color: var(--text-muted); opacity: 0.5; }
+
+/* Rows */
+.row {
+  border-bottom: 1px solid var(--border);
+  animation: fadeIn 0.25s ease forwards;
+  opacity: 0;
+  transition: background 0.15s;
+}
+.row:last-child { border-bottom: none; }
+.row:hover { background: var(--bg-hover); }
+.row.rowOverdue { background: rgba(239, 68, 68, 0.03); }
+
+.td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+/* Title cell */
+.titleCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.titleText {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.tag {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Client cell */
+.clientCell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.clientDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.clientName {
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Status — visually show badge, hide native select */
+.statusSelect {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.td:has(.statusSelect) {
+  position: relative;
+  cursor: pointer;
+}
+.td:has(.statusSelect):hover .statusSelect {
+  position: static;
+  opacity: 1;
+  width: auto;
+  height: auto;
+  pointer-events: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  padding: 4px 6px;
+  cursor: pointer;
+  outline: none;
+  z-index: 10;
+}
+.td:has(.statusSelect):hover > span {
+  display: none;
+}
+
+/* Owner */
+.owner {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Due date */
+.dueDate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.dueDateOverdue {
+  color: var(--severity-critical);
+  font-weight: 600;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.row:hover .actions { opacity: 1; }
+
+.actionBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+.actionBtn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.actionDelete:hover {
+  background: rgba(239,68,68,0.12);
+  color: var(--severity-critical);
+}
+
+/* Empty */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.emptyIcon { font-size: 24px; }

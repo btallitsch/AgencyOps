@@ -1,0 +1,123 @@
+.container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.container::-webkit-scrollbar { height: 4px; }
+
+.card {
+  flex: 1;
+  min-width: 160px;
+  max-width: 220px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  animation: fadeIn 0.3s ease forwards;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.card.active {
+  border-color: var(--client-color, var(--accent));
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--client-color, var(--accent)), var(--shadow-md);
+}
+
+.card.atRisk {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.indicators {
+  display: flex;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.riskIcon { color: var(--severity-critical); }
+.creepIcon { color: var(--severity-warning); }
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progressBar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.statVal {
+  font-size: 13px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.statOverdue .statVal { color: var(--severity-critical); }
+.statBlocked .statVal { color: var(--severity-warning); }
